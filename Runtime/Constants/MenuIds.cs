@@ -33,6 +33,9 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         /// <summary>The name of the Status menu: one party member's values, from the party menu.</summary>
         public const string STATUS = "Status";
 
+        /// <summary>The name of the Item menu: the party's items, from the party menu.</summary>
+        public const string ITEM = "Item";
+
         public static readonly ulong Begin = Fnv1a64.Hash(BEGIN);
 
         public static readonly ulong Config = Fnv1a64.Hash(CONFIG);
@@ -48,5 +51,7 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         public static readonly ulong Load = Fnv1a64.Hash(LOAD);
 
         public static readonly ulong Status = Fnv1a64.Hash(STATUS);
+
+        public static readonly ulong Item = Fnv1a64.Hash(ITEM);
     }
 }
