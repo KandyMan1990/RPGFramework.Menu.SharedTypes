@@ -31,5 +31,14 @@ namespace RPGFramework.Menu.SharedTypes
         /// the request until the menu has finished coming back up, then acts on it.
         /// </remarks>
         void RequestModuleChange(byte outcome);
+
+        /// <summary>
+        /// Leaves the menu module with <paramref name="outcome" />, one of <c>MenuOutcomes</c>, for the game's module
+        /// router to route, with the screen uncovered: every menu closes under the menu's cover, which is revealed onto the
+        /// module beneath before the menu module leaves, so the change that follows plays a cover of its own, as a battle's
+        /// does. Input is off from the moment it is called. A load leaves covered instead, through
+        /// <see cref="RequestModuleChange" />.
+        /// </summary>
+        Task LeaveUncovered(byte outcome);
     }
 }
