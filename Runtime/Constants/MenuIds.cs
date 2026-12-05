@@ -36,6 +36,9 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         /// <summary>The name of the Item menu: the party's items, from the party menu.</summary>
         public const string ITEM = "Item";
 
+        /// <summary>The name of the Magic menu: a party member's spells, from the party menu.</summary>
+        public const string MAGIC = "Magic";
+
         public static readonly ulong Begin = Fnv1a64.Hash(BEGIN);
 
         public static readonly ulong Config = Fnv1a64.Hash(CONFIG);
@@ -53,5 +56,7 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         public static readonly ulong Status = Fnv1a64.Hash(STATUS);
 
         public static readonly ulong Item = Fnv1a64.Hash(ITEM);
+
+        public static readonly ulong Magic = Fnv1a64.Hash(MAGIC);
     }
 }
