@@ -8,9 +8,16 @@ namespace RPGFramework.Menu.SharedTypes
         /// <summary>The menu to open, the hash of its name, as <c>MenuIds</c> names the framework's.</summary>
         public ulong MenuId { get; }
 
-        public MenuArgs(ulong menuId)
+        /// <summary>
+        /// What the menu is opened on, which each menu reads as it likes: a shop's name's hash for the Shop menu; 0 for a
+        /// menu that needs nothing.
+        /// </summary>
+        public ulong Argument { get; }
+
+        public MenuArgs(ulong menuId, ulong argument = 0)
         {
-            MenuId = menuId;
+            MenuId   = menuId;
+            Argument = argument;
         }
     }
 }
