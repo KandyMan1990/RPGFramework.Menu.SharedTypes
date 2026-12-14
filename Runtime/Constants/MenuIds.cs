@@ -45,6 +45,9 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         /// <summary>The name of the Shop menu: buying and selling in the shop its argument names.</summary>
         public const string SHOP = "Shop";
 
+        /// <summary>The name of party select: who is in the party, from the party menu or opened alone by a field.</summary>
+        public const string PARTY_SELECT = "PartySelect";
+
         public static readonly ulong Begin = Fnv1a64.Hash(BEGIN);
 
         public static readonly ulong Config = Fnv1a64.Hash(CONFIG);
@@ -68,5 +71,7 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         public static readonly ulong Equip = Fnv1a64.Hash(EQUIP);
 
         public static readonly ulong Shop = Fnv1a64.Hash(SHOP);
+
+        public static readonly ulong PartySelect = Fnv1a64.Hash(PARTY_SELECT);
     }
 }
