@@ -9,8 +9,8 @@ namespace RPGFramework.Menu.SharedTypes
         public ulong MenuId { get; }
 
         /// <summary>
-        /// What the menu is opened on, which each menu reads as it likes: a shop's name's hash for the Shop menu; 0 for a
-        /// menu that needs nothing.
+        /// What the menu is opened on, which each menu reads as it likes: a shop's name's hash for the Shop menu, a
+        /// character's for name entry; 0 for a menu that needs nothing.
         /// </summary>
         public ulong Argument { get; }
 

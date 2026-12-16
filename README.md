@@ -14,11 +14,12 @@ Requires Unity 6000.7 or newer, RPGFramework.Core.SharedTypes and RPGFramework.H
   to what it opened over, `PLAYTHROUGH`, a game begun or loaded, or `START_BATTLE`, a battle from the `BattleArgs` an
   item's effect stored, which ends the menu and the module under it and goes back to that module as it ends.
 - **`MenuIds`**: the framework's menus, each the hash of its name — `Begin`, `Config`, `Language`, `Controls`,
-  `Party`, `Save`, `Load`, `Status`, `Item`, `Magic`, `Equip`, `Shop` and `PartySelect` — with the names
-  themselves, `MenuIds.PARTY` and so on. A game's own menu is named the same way, by its name's hash, and added to the
+  `Party`, `Save`, `Load`, `Status`, `Item`, `Magic`, `Equip`, `Shop`, `PartySelect` and `NameEntry` — with
+  the names themselves, `MenuIds.PARTY` and so on. A game's own menu is named the same way, by its name's hash, and added to the
   Menu package's menu database.
 - **`MenuArgs`** and **`IMenuArgsStore`**: the menu to open on entering the menu module, set by whatever opens it, and
-  an argument for a menu that takes one: the Shop menu's is the hash of its shop's name. Your global installer binds
+  an argument for a menu that takes one: the Shop menu's is the hash of its shop's name, name entry's
+  of its character's. Your global installer binds
   the store to the Menu package's `MenuArgsStore`.
 
 ```csharp
