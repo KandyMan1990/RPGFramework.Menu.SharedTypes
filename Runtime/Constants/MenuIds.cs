@@ -51,6 +51,9 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         /// <summary>The name of name entry: the player chooses the name of the character its argument names.</summary>
         public const string NAME_ENTRY = "NameEntry";
 
+        /// <summary>The name of the Codex menu: the journal, the quest log, the bestiary, each a category of the codex.</summary>
+        public const string CODEX = "Codex";
+
         public static readonly ulong Begin = Fnv1a64.Hash(BEGIN);
 
         public static readonly ulong Config = Fnv1a64.Hash(CONFIG);
@@ -78,5 +81,7 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         public static readonly ulong PartySelect = Fnv1a64.Hash(PARTY_SELECT);
 
         public static readonly ulong NameEntry = Fnv1a64.Hash(NAME_ENTRY);
+
+        public static readonly ulong Codex = Fnv1a64.Hash(CODEX);
     }
 }
