@@ -26,3 +26,16 @@ Requires Unity 6000.7 or newer, RPGFramework.Core.SharedTypes and RPGFramework.H
 menuArgsStore.Set(new MenuArgs(MenuIds.Party));
 menuArgsStore.Set(new MenuArgs(MenuIds.Shop, Fnv1a64.Hash("GeneralStore")));
 ```
+
+## Installation
+
+Add these lines to the `dependencies` in your project's `Packages/manifest.json`: the package's own line, and one for
+every framework package it uses, each at its release. Unity's Package Manager fetches a git package's dependencies only
+from a registry, never from their repositories, so they must be listed too. If another package's list has already added
+a line, it is the same line.
+
+```json
+"com.rpgframework.core.sharedtypes": "https://github.com/KandyMan1990/RPGFramework.Core.SharedTypes.git#v0.4.0",
+"com.rpgframework.hashing": "https://github.com/KandyMan1990/RPGFramework.Hashing.git#v3.0.0",
+"com.rpgframework.menu.sharedtypes": "https://github.com/KandyMan1990/RPGFramework.Menu.SharedTypes.git#v0.6.0"
+```
