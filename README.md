@@ -17,13 +17,19 @@ Requires Unity 6000.7 or newer, RPGFramework.Core.SharedTypes and RPGFramework.H
   `Save`, `Load`, `Status`, `Item`, `Magic`, `Equip`, `Shop`, `PartySelect`, `NameEntry` and `Codex` — with the names
   themselves, `MenuIds.PARTY` and so on. A game's own menu is named the same way, by its name's hash, and added to the
   Menu package's menu database.
-- **`MenuArgs`** and **`IMenuArgsStore`**: the menu to open on entering the menu module, set by whatever opens it, and
-  an argument for a menu that takes one: the Shop menu's is the hash of its shop's name, name entry's the hash of its
-  character's. Your global installer binds the store to the Menu package's `MenuArgsStore`.
+- **`MenuArgs`** and **`IMenuArgsStore`**: a menu to open and what it is opened on, for a menu that takes something:
+  the Shop menu's is the hash of its shop's name, name entry's the hash of its character's. Whatever opens a menu sets
+  it: another module, as it opens the menu module on that menu, or a menu, just before it pushes another. The menu
+  opened reads it as it enters. Your global installer binds the store to the Menu package's `MenuArgsStore`.
 
 ```csharp
+// Another module, opening the menu module on the party menu, or on a shop.
 menuArgsStore.Set(new MenuArgs(MenuIds.Party));
 menuArgsStore.Set(new MenuArgs(MenuIds.Shop, Fnv1a64.Hash("GeneralStore")));
+
+// A menu of your own, opening the Shop menu on a shop over itself.
+m_ArgsStore.Set(new MenuArgs(MenuIds.Shop, Fnv1a64.Hash("GeneralStore")));
+m_MenuModule.PushMenu(MenuIds.Shop).FireAndForget();
 ```
 
 - **`MenuArgumentType`**: what a menu is opened on — `None`, `Number`, `Character` or `Shop` — which it declares with
