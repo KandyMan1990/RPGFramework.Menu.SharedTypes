@@ -26,6 +26,13 @@ menuArgsStore.Set(new MenuArgs(MenuIds.Party));
 menuArgsStore.Set(new MenuArgs(MenuIds.Shop, Fnv1a64.Hash("GeneralStore")));
 ```
 
+- **`MenuArgumentType`**: what a menu is opened on — `None`, `Number`, `Character` or `Shop` — which it declares with
+  its name in the Menu package (`[MenuName(MenuIds.SHOP, MenuArgumentType.Shop)]`).
+- **`IMenuNames`** and **`IOpenedMenuNames`**, in the editor only: every declared menu and what it is opened on, which
+  the Menu package's editor lists for another module's editor to offer; and the menus another module opens by name,
+  which that module's editor lists so the Menu package's checks ask a layout of each. An editor finds the other's
+  implementation by type, with no reference to its package.
+
 ## Installation
 
 Add these lines to the `dependencies` in your project's `Packages/manifest.json`: the package's own line, and one for
