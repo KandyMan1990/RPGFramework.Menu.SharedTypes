@@ -16,6 +16,9 @@ namespace RPGFramework.Menu.SharedTypes
         Character,
 
         /// <summary>A shop of the shop database, by the hash of its name.</summary>
-        Shop
+        Shop,
+
+        /// <summary>An entry or a category of the codex, by the hash of its name, or nothing, which is 0.</summary>
+        CodexEntry
     }
 }

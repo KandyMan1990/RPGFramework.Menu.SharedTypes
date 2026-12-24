@@ -10,7 +10,7 @@ namespace RPGFramework.Menu.SharedTypes
 
         /// <summary>
         /// What the menu is opened on, which each menu reads as it likes: a shop's name's hash for the Shop menu, a
-        /// character's for name entry; 0 for a menu that needs nothing.
+        /// character's for name entry, an entry's or a category's for the Codex; 0 for a menu that needs nothing.
         /// </summary>
         public ulong Argument { get; }
 
