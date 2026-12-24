@@ -54,6 +54,12 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         /// <summary>The name of the Codex menu: the journal, the quest log, the bestiary, each a category of the codex.</summary>
         public const string CODEX = "Codex";
 
+        /// <summary>
+        /// The name of the menu with no screen of its own that plays a tutorial, the one its argument names, through the menus
+        /// it opens. It has no layout, so no entry of one opens it: whatever does sets <see cref="MenuArgs" /> and pushes it.
+        /// </summary>
+        public const string TUTORIAL = "Tutorial";
+
         public static readonly ulong Begin = Fnv1a64.Hash(BEGIN);
 
         public static readonly ulong Config = Fnv1a64.Hash(CONFIG);
@@ -83,5 +89,7 @@ namespace RPGFramework.Menu.SharedTypes.Constants
         public static readonly ulong NameEntry = Fnv1a64.Hash(NAME_ENTRY);
 
         public static readonly ulong Codex = Fnv1a64.Hash(CODEX);
+
+        public static readonly ulong Tutorial = Fnv1a64.Hash(TUTORIAL);
     }
 }

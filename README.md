@@ -16,9 +16,9 @@ Requires Unity 6000.7 or newer, RPGFramework.Core.SharedTypes and RPGFramework.H
 - **`MenuIds`**: the framework's menus, each the hash of its name — `Begin`, `Config`, `Language`, `Controls`, `Party`,
   `Save`, `Load`, `Status`, `Item`, `Magic`, `Equip`, `Shop`, `PartySelect`, `NameEntry` and `Codex` — with the names
   themselves, `MenuIds.PARTY` and so on. A game's own menu is named the same way, by its name's hash, and added to the
-  Menu package's menu database.
+  Menu package's menu database. `Tutorial` has no screen: it plays the tutorial its argument names on the menu that opens.
 - **`MenuArgs`** and **`IMenuArgsStore`**: a menu to open and what it is opened on, for a menu that takes something:
-  the Shop menu's is the hash of its shop's name, name entry's the hash of its character's. Whatever opens a menu sets
+  the Shop menu's is the hash of its shop's name, name entry's of its character's, a tutorial's of its own. Whatever opens a menu sets
   it: another module, as it opens the menu module on that menu, or a menu, just before it pushes another. The menu
   opened reads it as it enters. Your global installer binds the store to the Menu package's `MenuArgsStore`.
 
@@ -37,8 +37,8 @@ m_MenuModule.PushMenu(MenuIds.Shop).FireAndForget();
   (`[MenuName(MenuIds.SHOP, MenuArgumentType.Shop)]`).
 - **`IMenuNames`** and **`IOpenedMenuNames`**, in the editor only: every declared menu and what it is opened on, which
   the Menu package's editor lists for another module's editor to offer; and the menus another module opens by name,
-  which that module's editor lists so the Menu package's checks ask a layout of each. An editor finds the other's
-  implementation by type, with no reference to its package.
+  which that module's editor lists so the Menu package's checks ask a layout of each. **`ITutorialNames`** lists every
+  tutorial the same way. An editor finds the other's implementation by type, with no reference to its package.
 
 ## Installation
 
